@@ -5,7 +5,14 @@ import StickySOSButton from './StickySOSButton';
 
 const navLinks = [
   { name: 'Home', path: '/' },
-  { name: 'Features', path: '/features' },
+  { name: 'Features', path: '/features', hasDropdown: true, dropdownItems: [
+    { name: 'SOS Emergency', path: '/sos-features', icon: '🚨' },
+    { name: 'AI Safety', path: '/ai-features', icon: '🤖' },
+    { name: 'Family Circle', path: '/family-features', icon: '👨‍👩‍👧‍👦' },
+    { name: 'Smart Location', path: '/smart-location', icon: '📍' },
+    { name: 'Disguised Mode', path: '/disguised-features', icon: '🎭' },
+    { name: 'Safety Resources', path: '/safety-resources', icon: '📚' },
+  ]},
   { name: 'How It Works', path: '/how-it-works' },
   { name: 'About', path: '/about' },
   { name: 'Contact', path: '/contact' },
@@ -14,6 +21,7 @@ const navLinks = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -51,16 +59,51 @@ const Navbar = () => {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-1">
               {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${location.pathname === link.path
-                      ? 'bg-primary-100 text-primary-700'
-                      : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
-                    }`}
-                >
-                  {link.name}
-                </Link>
+                <div key={link.path} className="relative">
+                  {link.hasDropdown ? (
+                    <div
+                      className={`px-4 py-2 rounded-xl text-sm font-medium cursor-pointer transition-all duration-200 flex items-center gap-1 ${location.pathname.startsWith('/') && link.dropdownItems?.some(item => item.path === location.pathname)
+                          ? 'bg-primary-100 text-primary-700'
+                          : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
+                        }`}
+                      onMouseEnter={() => setActiveDropdown(link.name)}
+                      onMouseLeave={() => setActiveDropdown(null)}
+                    >
+                      {link.name}
+                      <svg className={`w-4 h-4 transition-transform ${activeDropdown === link.name ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  ) : (
+                    <Link
+                      to={link.path}
+                      className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${location.pathname === link.path
+                          ? 'bg-primary-100 text-primary-700'
+                          : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
+                        }`}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
+                  {link.hasDropdown && activeDropdown === link.name && (
+                    <div
+                      className="absolute top-full left-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-neutral-100 py-2 z-50"
+                      onMouseEnter={() => setActiveDropdown(link.name)}
+                      onMouseLeave={() => setActiveDropdown(null)}
+                    >
+                      {link.dropdownItems.map((item) => (
+                        <Link
+                          key={item.path}
+                          to={item.path}
+                          className="flex items-center gap-3 px-4 py-3 text-neutral-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+                        >
+                          <span className="text-lg">{item.icon}</span>
+                          <span className="text-sm font-medium">{item.name}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
 
@@ -111,17 +154,42 @@ const Navbar = () => {
             >
               <div className="container-custom py-4 space-y-2">
                 {navLinks.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    onClick={() => setIsOpen(false)}
-                    className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${location.pathname === link.path
-                        ? 'bg-primary-100 text-primary-700'
-                        : 'text-neutral-600 hover:bg-neutral-50'
-                      }`}
-                  >
-                    {link.name}
-                  </Link>
+                  <div key={link.path}>
+                    {link.hasDropdown ? (
+                      <div className="space-y-1">
+                        <div className="px-4 py-3 rounded-xl text-sm font-medium text-neutral-800">
+                          {link.name}
+                        </div>
+                        <div className="pl-4 space-y-1">
+                          {link.dropdownItems.map((item) => (
+                            <Link
+                              key={item.path}
+                              to={item.path}
+                              onClick={() => setIsOpen(false)}
+                              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm transition-colors ${location.pathname === item.path
+                                  ? 'bg-primary-100 text-primary-700'
+                                  : 'text-neutral-600 hover:bg-neutral-50'
+                                }`}
+                            >
+                              <span>{item.icon}</span>
+                              <span>{item.name}</span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <Link
+                        to={link.path}
+                        onClick={() => setIsOpen(false)}
+                        className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${location.pathname === link.path
+                            ? 'bg-primary-100 text-primary-700'
+                            : 'text-neutral-600 hover:bg-neutral-50'
+                          }`}
+                      >
+                        {link.name}
+                      </Link>
+                    )}
+                  </div>
                 ))}
                 <div className="pt-4 border-t border-neutral-100 space-y-3">
                   <a

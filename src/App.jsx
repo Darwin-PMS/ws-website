@@ -12,6 +12,8 @@ import SmartLocationPage from './pages/SmartLocationPage';
 import DisguisedFeaturesPage from './pages/DisguisedFeaturesPage';
 import SafetyResourcesPage from './pages/SafetyResourcesPage';
 import ContactPage from './pages/ContactPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
 
 function App() {
   return (
@@ -31,6 +33,8 @@ function App() {
             <Route path="/disguised-features" element={<DisguisedFeaturesPage />} />
             <Route path="/safety-resources" element={<SafetyResourcesPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms-of-service" element={<TermsOfServicePage />} />
           </Routes>
         </main>
         <Footer />

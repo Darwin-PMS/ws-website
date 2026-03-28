@@ -160,49 +160,57 @@ const additionalFeatures = [
     title: 'Voice Triggers',
     desc: 'Voice keyword detection and custom emergency keywords',
     icon: '🎤',
-    color: 'bg-purple-100 text-purple-600'
+    color: 'bg-purple-100 text-purple-600',
+    link: '/sos-features'
   },
   {
     title: 'Volume Button SOS',
     desc: 'Configure volume buttons for quick SOS activation',
     icon: '🔊',
-    color: 'bg-blue-100 text-blue-600'
+    color: 'bg-blue-100 text-blue-600',
+    link: '/sos-features'
   },
   {
     title: 'Behavior Analysis',
     desc: 'AI-powered route deviation and anomaly detection',
     icon: '🧠',
-    color: 'bg-accent-100 text-accent-600'
+    color: 'bg-accent-100 text-accent-600',
+    link: '/ai-features'
   },
   {
     title: 'Sensor Features',
     desc: 'Fall detection using accelerometer and gyroscope',
     icon: '📱',
-    color: 'bg-cyan-100 text-cyan-600'
+    color: 'bg-cyan-100 text-cyan-600',
+    link: '/sos-features'
   },
   {
     title: 'Theme System',
     desc: 'Dark/Light mode with consistent design language',
     icon: '🎨',
-    color: 'bg-pink-100 text-pink-600'
+    color: 'bg-pink-100 text-pink-600',
+    link: '/features'
   },
   {
     title: 'Offline Support',
     desc: 'Offline alert queuing and SOS support',
     icon: '📶',
-    color: 'bg-emerald-100 text-emerald-600'
+    color: 'bg-emerald-100 text-emerald-600',
+    link: '/sos-features'
   },
   {
     title: 'Push Notifications',
     desc: 'Real-time alerts and notification management',
     icon: '🔔',
-    color: 'bg-amber-100 text-amber-600'
+    color: 'bg-amber-100 text-amber-600',
+    link: '/features'
   },
   {
     title: 'Privacy First',
     desc: 'End-to-end encryption and local data storage',
     icon: '🔒',
-    color: 'bg-indigo-100 text-indigo-600'
+    color: 'bg-indigo-100 text-indigo-600',
+    link: '/features'
   },
 ];
 
@@ -367,8 +375,9 @@ const FeaturesPage = () => {
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {additionalFeatures.map((feature, index) => (
-                <motion.div
+                <Link
                   key={index}
+                  to={feature.link || '/features'}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -396,7 +405,7 @@ const FeaturesPage = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </div>
-                </motion.div>
+                </Link>
               ))}
             </div>
           </div>
@@ -494,6 +503,84 @@ const FeaturesPage = () => {
               ))}
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Comparison Table */}
+      <section className="section-padding bg-white">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="text-center max-w-3xl mx-auto mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
+              How We Compare
+            </h2>
+            <p className="text-lg text-neutral-600">
+              See how Nirbhaya stacks up against other safety apps
+            </p>
+          </motion.div>
+
+          <div className="max-w-4xl mx-auto overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-neutral-200">
+                  <th className="text-left py-4 px-6 text-neutral-600 font-semibold">Features</th>
+                  <th className="text-center py-4 px-6 text-primary-600 font-bold text-lg">Nirbhaya</th>
+                  <th className="text-center py-4 px-6 text-neutral-400 font-semibold">Other Apps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { feature: 'SOS Emergency', nirbhaya: true, other: true },
+                  { feature: 'Family Circle Tracking', nirbhaya: true, other: true },
+                  { feature: 'AI Safety Features', nirbhaya: true, other: false },
+                  { feature: 'Disguised Mode', nirbhaya: true, other: false },
+                  { feature: 'Offline SOS', nirbhaya: true, other: false },
+                  { feature: 'Fake Call Feature', nirbhaya: true, other: false },
+                  { feature: '100% Free', nirbhaya: true, other: false },
+                  { feature: 'Safety Resources', nirbhaya: true, other: false },
+                ].map((row, index) => (
+                  <tr key={index} className="border-b border-neutral-100 hover:bg-neutral-50">
+                    <td className="py-4 px-6 text-neutral-700">{row.feature}</td>
+                    <td className="py-4 px-6 text-center">
+                      {row.nirbhaya ? (
+                        <span className="inline-flex items-center justify-center w-8 h-8 bg-success-100 text-success-600 rounded-full">
+                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center justify-center w-8 h-8 bg-neutral-100 text-neutral-400 rounded-full">
+                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                          </svg>
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-4 px-6 text-center">
+                      {row.other ? (
+                        <span className="inline-flex items-center justify-center w-8 h-8 bg-success-100 text-success-600 rounded-full">
+                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center justify-center w-8 h-8 bg-neutral-100 text-neutral-400 rounded-full">
+                          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                          </svg>
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 

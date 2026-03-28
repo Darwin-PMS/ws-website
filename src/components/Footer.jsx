@@ -176,6 +176,16 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/privacy-policy" className="text-neutral-400 hover:text-white transition-colors text-sm">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms-of-service" className="text-neutral-400 hover:text-white transition-colors text-sm">
+                  Terms of Service
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -202,18 +212,10 @@ const Footer = () => {
         <div className="border-t border-neutral-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-neutral-500 text-sm text-center md:text-left">
-              © {currentYear} Nirbhaya. All rights reserved. Made with ❤️ for women's safety.
+              © {currentYear} Nirbhaya. All rights reserved. Made with ❤️ for women's safety in India.
             </p>
             <div className="flex flex-wrap items-center gap-6">
-              <Link to="/contact" className="text-neutral-400 hover:text-white text-sm transition-colors">
-                Privacy Policy
-              </Link>
-              <Link to="/contact" className="text-neutral-400 hover:text-white text-sm transition-colors">
-                Terms of Service
-              </Link>
-              <Link to="/contact" className="text-neutral-400 hover:text-white text-sm transition-colors">
-                Cookie Policy
-              </Link>
+              <span className="text-neutral-500 text-sm">Version 1.0.0</span>
             </div>
           </div>
         </div>
